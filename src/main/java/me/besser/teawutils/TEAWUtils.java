@@ -8,6 +8,7 @@ import me.besser.teawutils.registry.TUItems;
 import me.besser.teawutils.sable.SubLevelVelocityLimiter;
 import me.besser.teawutils.tweaks.MiscTweaks;
 import me.besser.teawutils.util.TEAWUtilsConfig;
+import me.besser.teawutils.tweaks.HorsingAround;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -71,6 +72,8 @@ public class TEAWUtils {
         if (ModList.get().isLoaded("sable")) {
             SubLevelVelocityLimiter.register();
         }
+
+        NeoForge.EVENT_BUS.addListener(HorsingAround::onEntityTick);
 
 
         LOGGER.info("TEAW Utils v{} started!", VERSION);
