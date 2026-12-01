@@ -65,7 +65,8 @@ public class TEAWUtilsConfig {
 
             requirePartyToClaim = builder
                     .comment("Whether or not to require a party in order to be able to claim for Open Parties and Claims.")
-                    .define("requirePartyToClaim", true);
+                    .comment("Should be handled by the server OPAC config. This is a legacy option.")
+                    .define("requirePartyToClaim", false);
 
             subLevelMaxVelocity = builder
                     .comment("Max linear velocity in meters per second for every Sable sub-level.")

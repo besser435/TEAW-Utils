@@ -2,7 +2,7 @@ package me.besser.teawutils.opac;
 
 import me.besser.teawutils.util.TEAWUtilsConfig;
 import net.minecraft.network.chat.Component;
-
+import org.jetbrains.annotations.NotNull;
 import xaero.pac.common.claims.action.api.ClaimingAction;
 import xaero.pac.common.claims.api.SpecialClaimOwners;
 import xaero.pac.common.server.api.OpenPACServerAPI;
@@ -20,7 +20,7 @@ public class PartyClaimListener implements IClaimActionListenerAPI {
     }
 
     @Override
-    public ClaimActionPermissionOverride overrideClaimingActionPermission(
+    public @NotNull ClaimActionPermissionOverride overrideClaimingActionPermission(
             java.util.UUID playerId,
             net.minecraft.resources.ResourceLocation dim,
             int x,

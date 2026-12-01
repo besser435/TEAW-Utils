@@ -3,6 +3,7 @@ package me.besser.teawutils;
 import com.mojang.logging.LogUtils;
 import me.besser.teawutils.contraptionTweaks.ContraptionLimiter;
 import me.besser.teawutils.opac.PartyClaimListener;
+import me.besser.teawutils.opac.TabListHandler;
 import me.besser.teawutils.registry.TUCreativeTabs;
 import me.besser.teawutils.registry.TUItems;
 import me.besser.teawutils.sable.SubLevelVelocityLimiter;
@@ -24,6 +25,7 @@ import xaero.pac.common.server.api.OpenPACServerAPI;
 
 @Mod(TEAWUtils.MODID)
 public class TEAWUtils {
+
     public static final String MODID = "teawutils";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static String VERSION;
@@ -32,10 +34,8 @@ public class TEAWUtils {
         VERSION = modContainer.getModInfo().getVersion().toString();
 
         modContainer.registerConfig(ModConfig.Type.COMMON, TEAWUtilsConfig.SPEC);
-        modEventBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(this::onServerStarted);
-
 
 
         TUItems.register(modEventBus);
@@ -45,49 +45,33 @@ public class TEAWUtils {
 //        modEventBus.addListener(this::registerCapabilities);
 
 
-        // Initial Config Load
-        modEventBus.addListener((ModConfigEvent.Loading event) -> {
-            if (event.getConfig().getSpec() == TEAWUtilsConfig.SPEC) {
-                ContraptionLimiter.reloadConfig();
-                MiscTweaks.reloadConfig();
-                PartyClaimListener.reloadConfig();
-                SubLevelVelocityLimiter.reloadConfig();
-            }
-        });
-
-        // Config Reload
-        modEventBus.addListener((ModConfigEvent.Reloading event) -> {
-            if (event.getConfig().getSpec() == TEAWUtilsConfig.SPEC) {
-                ContraptionLimiter.reloadConfig();
-                MiscTweaks.reloadConfig();
-                PartyClaimListener.reloadConfig();
-                SubLevelVelocityLimiter.reloadConfig();
-            }
-        });
+        // Config loading & reloading
+        modEventBus.addListener(this::onConfigEvent);
 
 
         // Gameplay tweaks listeners
         NeoForge.EVENT_BUS.register(MiscTweaks.class);
-
-        if (ModList.get().isLoaded("sable")) {
-            SubLevelVelocityLimiter.register();
-        }
-
         NeoForge.EVENT_BUS.addListener(HorsingAround::onEntityTick);
+
+        SubLevelVelocityLimiter.register();
+
+        NeoForge.EVENT_BUS.addListener(TabListHandler::onTabListNameFormat);
+        NeoForge.EVENT_BUS.addListener(TabListHandler::onServerTick);
 
 
         LOGGER.info("TEAW Utils v{} started!", VERSION);
     }
 
-//    private void registerCapabilities(RegisterCapabilitiesEvent event) {
-//        event.registerBlockEntity(
-//                Capabilities.ItemHandler.BLOCK,
-//                ModBlockEntities.WAR_MONITOR_BE.get(),
-//                (be, side) -> be // This works because your BE implements IItemHandler
-//        );
-//    }
+    private void onConfigEvent(ModConfigEvent event) {
+        if (event.getConfig().getSpec() != TEAWUtilsConfig.SPEC) return;
 
-    private void commonSetup(FMLCommonSetupEvent event) {}
+        if (event instanceof ModConfigEvent.Loading || event instanceof ModConfigEvent.Reloading) {
+            ContraptionLimiter.reloadConfig();
+            MiscTweaks.reloadConfig();
+            PartyClaimListener.reloadConfig();
+            SubLevelVelocityLimiter.reloadConfig();
+        }
+    }
 
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
@@ -97,4 +81,13 @@ public class TEAWUtils {
                 .getActionListenerManager()
                 .register(new PartyClaimListener());
     }
+
+
+//    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+//        event.registerBlockEntity(
+//                Capabilities.ItemHandler.BLOCK,
+//                ModBlockEntities.WAR_MONITOR_BE.get(),
+//                (be, side) -> be // This works because your BE implements IItemHandler
+//        );
+//    }
 }
