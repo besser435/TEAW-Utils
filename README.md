@@ -20,3 +20,9 @@ This mod does the following:
 ## TODO:
 * Increase wandering trader frequency with a few mixins that target spawn delay, chance increment, and max spawn chance.
   These should be in a config, and maybe only bump the spawn delay. 
+
+## Dependencies to keep updated
+* Create 6.0.10-280
+* OPAC neoforge-1.21.1-0.34.1
+* Sable NeoForge 2.0.6 for mc1.21.1
+* Sable Companion 1.6.0
