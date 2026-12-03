@@ -10,5 +10,8 @@
   "teawutils.notifications.effect_disabled": "This effect is disabled!",
 
   "teawutils.opac.claim.no_party": "You must join or create a party before claiming land!",
-  "teawutils.opac.claim.party_mode_required": "You are in a party! Switch your Claiming Mode to 'Claiming as Party' before claiming land."
+  "teawutils.opac.claim.party_mode_required": "You are in a party! Switch your Claiming Mode to 'Claiming as Party' before claiming land.",
+
+  "teawutils.message.world_border.warning": "Your ship is approaching the world border! It will pass through, but you will not!",
+  "teawutils.message.world_border.danger": "Your ship is dangerously close to the world border! You will lose your ship if it passes through!"
 }

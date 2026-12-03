@@ -7,6 +7,7 @@ import me.besser.teawutils.opac.TabListHandler;
 import me.besser.teawutils.registry.TUCreativeTabs;
 import me.besser.teawutils.registry.TUItems;
 import me.besser.teawutils.sable.SubLevelVelocityLimiter;
+import me.besser.teawutils.sable.SubLevelWorldBorderWarning;
 import me.besser.teawutils.tweaks.MiscTweaks;
 import me.besser.teawutils.util.TEAWUtilsConfig;
 import me.besser.teawutils.tweaks.HorsingAround;
@@ -38,6 +39,7 @@ public class TEAWUtils {
         NeoForge.EVENT_BUS.addListener(this::onServerStarted);
 
 
+        // Items
         TUItems.register(modEventBus);
         TUCreativeTabs.register(modEventBus);
 //        ModBlocks.BLOCKS.register(modEventBus);
@@ -53,8 +55,13 @@ public class TEAWUtils {
         NeoForge.EVENT_BUS.register(MiscTweaks.class);
         NeoForge.EVENT_BUS.addListener(HorsingAround::onEntityTick);
 
+        // Sable
         SubLevelVelocityLimiter.register();
 
+        NeoForge.EVENT_BUS.addListener(SubLevelWorldBorderWarning::onServerTick);
+        NeoForge.EVENT_BUS.addListener(SubLevelWorldBorderWarning::onPlayerLogout);
+
+        // OPAC
         NeoForge.EVENT_BUS.addListener(TabListHandler::onTabListNameFormat);
         NeoForge.EVENT_BUS.addListener(TabListHandler::onServerTick);
 

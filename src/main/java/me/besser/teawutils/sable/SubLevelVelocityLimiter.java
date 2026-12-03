@@ -41,9 +41,9 @@ public class SubLevelVelocityLimiter {
         }
 
         for (final ServerSubLevel subLevel : container.getAllSubLevels()) {
-//            if (subLevel.isRemoved()) {
-//                continue;
-//            }
+            if (subLevel.isRemoved()) {
+                continue;
+            }
 
             final RigidBodyHandle handle =
                     physicsSystem.getPhysicsHandle(subLevel);

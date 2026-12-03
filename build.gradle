@@ -34,6 +34,15 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+
+    exclusiveContent {
+        forRepository {
+            maven { url = "https://maven.ryanhcode.dev/releases" }
+        }
+        filter {
+            includeGroup("dev.ryanhcode.sable-companion")
+        }
+    }
 }
 
 base {
@@ -158,6 +167,13 @@ dependencies {
 
         implementation "maven.modrinth:gF3BGWvG:ZekDWLzZ"   // OPAC neoforge-1.21.1-0.34.1
         implementation "maven.modrinth:T9PomCSv:fg9dTRz9"   // Sable NeoForge 2.0.6 for mc1.21.1
+
+        // Sable Companion
+        jarJar(api("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${project.sable_companion_version},)")) {
+            version {
+                prefer(project.sable_companion_version)
+            }
+        }
     }
 }
 
