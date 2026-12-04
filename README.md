@@ -14,6 +14,7 @@ This mod does the following:
 
 * Lets you disable mob or potion effects
 * Configure a cooldown for ender pearls and enchanted golden apples
+* Warns you when you are in a sub-level and approaching the world border
 
 * Ensures players must be in an OPAC party before being able to claim.
 

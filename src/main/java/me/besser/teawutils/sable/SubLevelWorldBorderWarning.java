@@ -20,8 +20,8 @@ public class SubLevelWorldBorderWarning {
 
     private static final int CHECK_INTERVAL = 5;    // For fast planes/ships
 
-    private static final double WARNING_DISTANCE = 192.0;
-    private static final double DANGER_DISTANCE = 64.0;
+    private static final double WARNING_DISTANCE = 256.0;   // TODO: add to config
+    private static final double DANGER_DISTANCE = 96.0;
 
     private static int tickCounter;
 
@@ -69,7 +69,7 @@ public class SubLevelWorldBorderWarning {
 
 
                 player.sendSystemMessage(
-                        Component.translatable( // Titles looked bad, and didnt scale well
+                        Component.translatable( // Titles looked bad, and didn't scale well
                                 danger
                                         ? "teawutils.message.world_border.danger"
                                         : "teawutils.message.world_border.warning"

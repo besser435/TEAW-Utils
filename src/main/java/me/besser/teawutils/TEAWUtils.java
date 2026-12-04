@@ -14,11 +14,9 @@ import me.besser.teawutils.tweaks.HorsingAround;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import org.slf4j.Logger;
@@ -42,10 +40,6 @@ public class TEAWUtils {
         // Items
         TUItems.register(modEventBus);
         TUCreativeTabs.register(modEventBus);
-//        ModBlocks.BLOCKS.register(modEventBus);
-//        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
-//        modEventBus.addListener(this::registerCapabilities);
-
 
         // Config loading & reloading
         modEventBus.addListener(this::onConfigEvent);
@@ -88,13 +82,4 @@ public class TEAWUtils {
                 .getActionListenerManager()
                 .register(new PartyClaimListener());
     }
-
-
-//    private void registerCapabilities(RegisterCapabilitiesEvent event) {
-//        event.registerBlockEntity(
-//                Capabilities.ItemHandler.BLOCK,
-//                ModBlockEntities.WAR_MONITOR_BE.get(),
-//                (be, side) -> be // This works because your BE implements IItemHandler
-//        );
-//    }
 }

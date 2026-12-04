@@ -1,6 +1,5 @@
 package me.besser.teawutils.opac;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
@@ -17,7 +16,6 @@ public class TabListHandler {
 
     private static int refreshTimer;
     private static final int MAX_PARTY_NAME_LENGTH = 20;    // Toesite is 20
-    private static final int MAX_PLAYER_NAME_LENGTH = 16;
 
     private TabListHandler() {}
 

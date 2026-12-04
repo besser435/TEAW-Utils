@@ -63,6 +63,8 @@ public class TEAWUtilsConfig {
                     .comment("List of potion/mob effect IDs to prevent players from receiving. Format: 'namespace:effect_id'")
                     .defineListAllowEmpty("disabledEffects", List.of("minecraft:invisibility"), obj -> obj instanceof String);
 
+
+            // TODO: put sable and OPAC in their own categories
             requirePartyToClaim = builder
                     .comment("Whether or not to require a party in order to be able to claim for Open Parties and Claims.")
                     .comment("Should be handled by the server OPAC config. This is a legacy option.")
