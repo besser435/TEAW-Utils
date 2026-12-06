@@ -31,8 +31,6 @@ public class TabListHandler {
         }
 
         OpenPACServerAPI opac = OpenPACServerAPI.get(server);
-
-        // Get the player's party.
         IServerPartyAPI party = opac.getPartyManager()
                 .getPartyByMember(player.getUUID());
 
@@ -43,7 +41,6 @@ public class TabListHandler {
         // Get the party owner's config
         IPlayerConfigAPI partyOwnerConfig = opac.getPlayerConfigManager()
                 .getPartyOwnerConfig(party.getOwner().getUUID());
-                //getPartyOwnerConfig(player.getUUID());
 
         if (partyOwnerConfig == null) {
             return;

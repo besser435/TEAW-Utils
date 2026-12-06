@@ -2,6 +2,7 @@ package me.besser.teawutils;
 
 import com.mojang.logging.LogUtils;
 import me.besser.teawutils.contraptionTweaks.ContraptionLimiter;
+import me.besser.teawutils.opac.PartyChatHandler;
 import me.besser.teawutils.opac.PartyClaimListener;
 import me.besser.teawutils.opac.TabListHandler;
 import me.besser.teawutils.registry.TUCreativeTabs;
@@ -11,6 +12,7 @@ import me.besser.teawutils.sable.SubLevelWorldBorderWarning;
 import me.besser.teawutils.tweaks.MiscTweaks;
 import me.besser.teawutils.util.TEAWUtilsConfig;
 import me.besser.teawutils.tweaks.HorsingAround;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -59,6 +61,10 @@ public class TEAWUtils {
         NeoForge.EVENT_BUS.addListener(TabListHandler::onTabListNameFormat);
         NeoForge.EVENT_BUS.addListener(TabListHandler::onServerTick);
 
+        // OPAC party chat
+        NeoForge.EVENT_BUS.addListener(PartyChatHandler::registerCommands);
+        NeoForge.EVENT_BUS.addListener(PartyChatHandler::onServerChat);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, PartyChatHandler::onServerChat);
 
         LOGGER.info("TEAW Utils v{} started!", VERSION);
     }
