@@ -1,6 +1,7 @@
 package me.besser.teawutils;
 
 import com.mojang.logging.LogUtils;
+import me.besser.teawutils.bluemap.BlueMapWorldBorder;
 import me.besser.teawutils.contraptionTweaks.ContraptionLimiter;
 import me.besser.teawutils.opac.PartyChatHandler;
 import me.besser.teawutils.opac.PartyClaimListener;
@@ -16,6 +17,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
@@ -57,7 +59,7 @@ public class TEAWUtils {
         NeoForge.EVENT_BUS.addListener(SubLevelWorldBorderWarning::onServerTick);
         NeoForge.EVENT_BUS.addListener(SubLevelWorldBorderWarning::onPlayerLogout);
 
-        // OPAC
+        // OPAC tab list integration
         NeoForge.EVENT_BUS.addListener(TabListHandler::onTabListNameFormat);
         NeoForge.EVENT_BUS.addListener(TabListHandler::onServerTick);
 
@@ -65,6 +67,14 @@ public class TEAWUtils {
         NeoForge.EVENT_BUS.addListener(PartyChatHandler::registerCommands);
         NeoForge.EVENT_BUS.addListener(PartyChatHandler::onServerChat);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, PartyChatHandler::onServerChat);
+
+        // Bluemap
+        if (ModList.get().isLoaded("bluemap")) {
+            NeoForge.EVENT_BUS.register(new BlueMapWorldBorder());
+        } else {
+            LOGGER.info("BlueMap not detected. Skipping integration");
+        }
+
 
         LOGGER.info("TEAW Utils v{} started!", VERSION);
     }
