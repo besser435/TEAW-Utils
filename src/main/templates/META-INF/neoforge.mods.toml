@@ -100,7 +100,8 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="sable"
     type="required"
-    versionRange="[2.0.6,)"
+    # Be strict with versions given we use mixins
+    versionRange="[2.0.6, 2.1.0)"
     ordering="AFTER"
     side="BOTH"
 
@@ -108,9 +109,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="veil"
     type="required"
-    # 4.3.2 is what Sable 2.0.6 bundles. Untested on 4.5.2. but included here for when Simulated updates its depend.
-    # Be strict with versions given we use mixins
-    versionRange="[4.3.2, 4.6.0)"
+    versionRange="[4.3.2, 4.7.0)"
     ordering="AFTER"
     side="BOTH"
 
