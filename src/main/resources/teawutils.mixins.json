@@ -3,9 +3,10 @@
   "package": "me.besser.teawutils.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "UniversalContraptionMixin",
     "AssemblePacketMixin",
-    "ThrottleLeverSignalPacketMixin"
+    "EncasedFanBlockEntityMixin",
+    "ThrottleLeverSignalPacketMixin",
+    "UniversalContraptionMixin"
   ],
   "injectors": {
     "defaultRequire": 1
