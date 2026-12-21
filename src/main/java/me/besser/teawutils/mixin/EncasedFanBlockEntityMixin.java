@@ -1,3 +1,4 @@
+
 package me.besser.teawutils.mixin;
 
 import java.util.List;
@@ -18,38 +19,36 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(EncasedFanBlockEntity.class)
 public abstract class EncasedFanBlockEntityMixin extends KineticBlockEntity {
 
-    public EncasedFanBlockEntityMixin(
-            BlockEntityType<?> type,
-            BlockPos pos,
-            BlockState state
-    ) {
+    public EncasedFanBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
     @Override
-    public boolean addToGoggleTooltip(
-            List<Component> tooltip,
-            boolean isPlayerSneaking
-    ) {
-        boolean added = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 
         EncasedFanBlockEntity fan = (EncasedFanBlockEntity) (Object) this;
-
         Direction flowDirection = fan.getAirFlowDirection();
 
-        String translationKey;
+        Component airflow;
 
         if (flowDirection == null) {
-            translationKey = "tooltip.teawutils.encased_fan.stopped";
-        } else if (flowDirection == fan.getAirflowOriginSide()) {
-            translationKey = "tooltip.teawutils.encased_fan.blowing";
+            airflow = Component.translatable("tooltip.teawutils.encased_fan.stopped")
+                    .withStyle(ChatFormatting.GRAY);
         } else {
-            translationKey = "tooltip.teawutils.encased_fan.sucking";
+            boolean blowing = flowDirection == fan.getAirflowOriginSide();
+
+            airflow = Component.translatable(
+                            blowing
+                                    ? "tooltip.teawutils.encased_fan.blowing"
+                                    : "tooltip.teawutils.encased_fan.sucking"
+                    ).withStyle(blowing ? ChatFormatting.AQUA : ChatFormatting.YELLOW)
+                    .append(Component.translatable("tooltip.teawutils.encased_fan.air")
+                            .withStyle(ChatFormatting.DARK_GRAY));
         }
 
         CreateLang.builder()
-                .add(Component.translatable(translationKey)
-                        .withStyle(ChatFormatting.AQUA))
+                .add(airflow)
                 .forGoggles(tooltip);
 
         return true;

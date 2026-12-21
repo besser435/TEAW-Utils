@@ -15,7 +15,8 @@
   "teawutils.message.world_border.warning": "Your ship is approaching the world border! It will pass through, but you will not!",
   "teawutils.message.world_border.danger": "Your ship is dangerously close to the world border! You will lose your ship if it passes through!",
 
-  "tooltip.teawutils.encased_fan.blowing": " Airflow: Blowing",
-  "tooltip.teawutils.encased_fan.sucking": " Airflow: Sucking",
-  "tooltip.teawutils.encased_fan.stopped": " Airflow: Stopped"
+  "tooltip.teawutils.encased_fan.blowing": " Blowing",
+  "tooltip.teawutils.encased_fan.sucking": " Sucking",
+  "tooltip.teawutils.encased_fan.air": " air",
+  "tooltip.teawutils.encased_fan.stopped": "Stopped"
 }
